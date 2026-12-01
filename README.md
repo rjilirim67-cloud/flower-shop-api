@@ -1,107 +1,148 @@
-🌸 Flower Shop API
-1. Présentation du projet
+# 🌸 Flower Shop API
 
-Flower Shop API est un projet Backend REST permettant de gérer une boutique de vente de fleurs.
+A RESTful API for managing an online flower shop.
 
-Ce projet a été réalisé dans le cadre du mini-projet Backend REST.
+## 📌 Project Overview
 
-2. Technologies utilisées
-Node.js
-Express.js
-MongoDB
-Mongoose
-bcrypt
-JSON Web Token (JWT)
-dotenv
-3. Architecture du projet
-text
+**Flower Shop API** is a Backend REST API developed as part of a Backend REST mini-project.
+
+The application allows users to register and log in, and provides CRUD operations for managing flowers in an online flower shop.
+
+## 🛠️ Technologies Used
+
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- bcrypt
+- JSON Web Token (JWT)
+- dotenv
+
+## 📁 Project Structure
+
+```text
 flower-shop-api/
 │
-├── Models/
-│   ├── user.js
-│   └── flower.js
-│
 ├── Controllers/
-│   ├── userController.js
-│   └── flowerController.js
-│
-├── Routes/
-│   ├── userRouter.js
-│   └── flowerRouter.js
+│   ├── flowerController.js
+│   └── userController.js
 │
 ├── Middleware/
 │   └── authMiddleware.js
 │
-├── .env
+├── Models/
+│   ├── flower.js
+│   └── user.js
+│
+├── Routes/
+│   ├── flowerRouter.js
+│   └── userRouter.js
+│
 ├── .env.example
 ├── .gitignore
 ├── package.json
 ├── package-lock.json
 ├── server.js
 └── README.md
+```
 
-4. Installation
+## ⚙️ Installation
 
-Cloner le projet :
+### 1. Clone the repository
 
-bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+```bash
+git clone https://github.com/rjilirim67-cloud/flower-shop-api.git
+```
 
+### 2. Navigate to the project folder
 
-Installer les dépendances :
+```bash
+cd flower-shop-api
+```
 
-bash
+### 3. Install dependencies
+
+```bash
 npm install
+```
 
+### 4. Configure environment variables
 
-Créer un fichier .env à partir de .env.example et configurer les variables d'environnement.
+Create a `.env` file in the root directory of the project.
 
-Lancer le serveur :
+Copy the configuration from `.env.example` and update the values according to your environment.
 
-bash
+### 5. Start the server
+
+```bash
 npm run dev
+```
 
-5. Configuration
+The server will run on the port configured in your environment variables.
 
-Les variables d'environnement nécessaires sont :
+## 🔐 Environment Variables
 
-PORT
-MONGODB_URI
-JWT_SECRET
-JWT_EXPIRES_IN
-6. Fonctionnalités
-Gestion des utilisateurs
-Inscription (Register)
-Connexion (Login)
-Hachage des mots de passe avec bcrypt
-Génération et vérification des JWT
-Protection des routes sensibles
-Gestion des fleurs
-Ajouter une fleur
-Afficher toutes les fleurs
-Afficher une fleur par ID
-Modifier une fleur
-Supprimer une fleur
-7. Routes API
-Authentification
-Méthode	Route
-POST	/users/register
-POST	/users/login
-Gestion des fleurs
-Méthode	Route
-POST	/flowers
-GET	/flowers
-GET	/flowers/:id
-PUT	/flowers/:id
-DELETE	/flowers/:id
+The application uses the following environment variables:
 
-Les routes protégées nécessitent un JWT dans l'en-tête Authorization au format Bearer Token.
+| Variable | Description |
+|---|---|
+| PORT | Server port |
+| MONGODB_URI | MongoDB connection string |
+| JWT_SECRET | Secret key used to sign JWT tokens |
+| JWT_EXPIRES_IN | JWT expiration time |
 
-8. Tests
+**Important:** Never share or upload your real `.env` file to GitHub.
 
-Les API sont testées avec Postman.
+## ✨ Features
 
-9. Auteur
-Nom : Rim Rjili
-Thème : Boutique de vente de fleurs
-Ressource principale : Flower
+### User Management
+
+- User registration
+- User login
+- Password hashing with bcrypt
+- JWT token generation and verification
+- Authentication middleware
+
+### Flower Management
+
+- Add a new flower
+- Retrieve all flowers
+- Retrieve a flower by ID
+- Update a flower
+- Delete a flower
+
+## 🚀 API Endpoints
+
+### Authentication
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/users/register` | Register a new user |
+| POST | `/users/login` | Log in |
+
+### Flower Management
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/flowers` | Create a flower |
+| GET | `/flowers` | Get all flowers |
+| GET | `/flowers/:id` | Get a flower by ID |
+| PUT | `/flowers/:id` | Update a flower |
+| DELETE | `/flowers/:id` | Delete a flower |
+
+## 🧪 API Testing
+
+The API endpoints are tested using **Postman**.
+
+For protected routes, include the JWT token in the request header:
+
+```text
+Authorization: Bearer YOUR_JWT_TOKEN
+```
+
+## 👩‍💻 Author
+
+**Name:** Rim Rjili  
+**Project:** Flower Shop API  
+**Theme:** Online Flower Shop
+
